@@ -1,146 +1,85 @@
-# Object Oriented Programming Lab - Bookstore 
+# Bookstore OOP Lab
 
-This scenario should encompass all of the topics provided in the module. Now that you’ve delved into creating a new class in Python it is now time to practice this concept.
+A Python object-oriented programming project modeling two items sold in a bookstore: `Book` and `Coffee`. Both classes use `@property` getters and setters to validate attribute updates and include methods for reading a book and tipping for coffee.
 
-## The Scenario
+## Features
 
-You are tasked with building two different classes to aid with representing and modeling a bookstore. First will be a book object to allow for reading an online book and the second will be a coffee object as another object carried by the store. Both objects will have several attributes and functions to be called. 
+* **`Book` (`lib/book.py`)**
+  * **Attributes:** `title`, `page_count`
+  * **Validation:** Ensures `page_count` is an integer (excluding booleans); prints `page_count must be an integer` otherwise without overwriting the existing value.
+  * **Method:** `turn_page()` prints `Flipping the page...wow, you read fast!`
+* **`Coffee` (`lib/coffee.py`)**
+  * **Attributes:** `size`, `price`
+  * **Validation:** Ensures `size` is `Small`, `Medium`, or `Large`; prints `size must be Small, Medium, or Large` otherwise without overwriting the existing value.
+  * **Method:** `tip()` increases `price` by `1` and prints `This coffee is great, here’s a tip!`
 
-## Tools & Resources
+## Test Results
 
-* [GitHub Repo](https://github.com/learn-co-curriculum/python-oop1-lab)
-* [Python Classes](https://docs.python.org/3/tutorial/classes.html)
+![Passing pytest output](assets/pytest-passing.png)
 
-## Instructions
+## Installation
 
-### Set Up
+1. Clone this repository and move into the project folder:
+   ```bash
+   git clone git@github.com:GeoMN99/python-oop1-lab.git
+   cd python-oop1-lab
+   ```
+2. Install dependencies and enter the virtual environment:
+   ```bash
+   pipenv install
+   pipenv shell
+   ```
+   *(If Python 3.8.13 is not installed on your system, pass your local Python 3 interpreter instead: `pipenv install --python $(which python3)`.)*
 
-Before we begin coding, let's complete the initial setup for this lesson: 
+## Usage
 
-* Part 1: Fork and Clone- For this lesson, you will need the previously linked GitHub Repo:
-  * Go to the provided GitHub repository link.
-  * Fork the repository to your GitHub account.
-  * Clone the forked repository to your local machine.
-* Part 2: Open and Run File
-  * Open the project in VSCode.
-  * Run `pipenv install` to install all necessary dependencies.
-  * Run `pipenv shell` to enter the virtual environment.
+```python
+from lib.book import Book
+from lib.coffee import Coffee
 
-This lab is test-driven. You will write your code in `lib/book.py` and
-`lib/coffee.py`. Run the tests and work your way through the test errors one by
-one until you get everything passing.
+book = Book("And Then There Were None", 272)
+book.turn_page()  # Flipping the page...wow, you read fast!
+book.page_count = "not an integer"  # page_count must be an integer
 
-You're also encouraged to look at the test files to see what the tests are
-expecting to be able to do with your classes. These tests won't force you to
-use everything that you've learned in this module- feel free to add any
-features that might be useful!
-
-Note that there are separate test files for the two classes inside the `testing`
-folder. If you'd like to run the tests separately for the two classes, you can
-specify which test file to run:
-
-```console
-$ pytest -x testing/book_test.py
+coffee = Coffee(size="Large", price=3.50)
+coffee.tip()  # This coffee is great, here’s a tip! (updates price to 4.5)
+coffee.size = "Venti"  # size must be Small, Medium, or Large
 ```
 
-or:
+## Running Tests
 
-```console
-$ pytest -x testing/coffee_test.py
+Run all 7 tests across both classes:
+
+```bash
+pytest
 ```
 
-Remember that the optional `-x` flag makes your tests stop after the first
-failure - this setting is ideal for test-driven development!
+Or run each suite individually with fail-fast mode:
 
-### Task 1: Define the Problem
+```bash
+pytest -x lib/testing/book_test.py
+pytest -x lib/testing/coffee_test.py
+```
 
-Build a model for a book and a coffee
-<br />
-As a user, one should be able to:
-* Build a book object
-* Build a coffee object
-* Call to turn a book page
-* Call to tip for the coffee
+*(On Python 3.12+, add `-W ignore::DeprecationWarning` to silence deprecation warnings from `pytest 7.2.1`.)*
 
-### Task 2: Determine the Design
+## Project Structure
 
-Book
-* Attributes:
-  * title
-  * page_Count
-* Methods:
-  * turn_page()
-Coffee
-* Attributes:
-  * size
-  * price
-* Methods:
-  * tip()
+* `lib/book.py` — `Book` class implementation
+* `lib/coffee.py` — `Coffee` class implementation
+* `lib/testing/book_test.py` — Unit tests for `Book`
+* `lib/testing/coffee_test.py` — Unit tests for `Coffee`
+* `debug.py` — Interactive debugging entry point
 
-### Task 3: Develop, Test, and Refine the Code
+## Contributing
 
-#### Step 1: Feature Branch and Book Class
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines.
 
-* Create Feature Branch
+## License
 
-* Create Book class:
-  * __init__:
-    * title
-      * Require user to input
-    * page_count
-      * Require user to input
-* Properties:
-  * page_count:
-    * Ensure it is an integer
-    * if not print “page_count must be an integer”
-* Methods:
-  * turn_page():
-    * Will print “Flipping the page...wow, you read fast!”
+See [LICENSE.md](LICENSE.md) for license details.
 
-#### Step 2: Create Coffee Class & Push Feature Branch and Merge
+## Resources & Acknowledgments
 
-* __init__:
-  * size
-    * Require user to input
-  * price
-    * Require user to input
-* Properties:
-  * Size
-    * Ensure size is either Small, Medium, or Large
-    * If not print “size must be Small, Medium, or Large”
-* Methods:
-  * tip():
-    * Will print “This coffee is great, here’s a tip!”
-    * Will increase price by 1 
-
-#### Step 3: Push Feature Branch and Merge
-
-* Push feature branch and open a PR on GitHub
-* Merge to main
-
-### Task 4: Document and Maintain
-
-Best Practice documentation steps:
-* Add comments to code to explain purpose and logic. This clarifies intent / functionality of code to other developers
-* Add screenshot of completed work included in Markdown in README.
-* Update README text to reflect the functionality of the application following https://makeareadme.com.
-* Delete any stale branches on GitHub
-* Remove unnecessary/commented out code
-* If needed, update git ignore to remove sensitive data 
-
-## Save your work and push to GitHub
-
-Before you submit your solution, you need to save your progress with git.
-1. Add your changes to the staging area by executing git add .
-2. Create a commit by executing git commit -m "Your commit message"
-3. Push your commits to GitHub by executing git push origin main or git push origin master , depending on the name of your branch (use git branch to check on which branch you are).
-
-## Submission and Grading Criteria
-
-1. Use the rubric in Canvas as a guide for how this lab is graded.
-2. Your submission will be automatically scored in CodeGrade, using the most recent commit. Remember to make sure you have pushed your commit to GitHub before submitting your assignment. 
-3. You can review your submission in CodeGrade and see your final score in your Canvas gradebook.
-4. When you are ready to submit, click the ***Load Lab: Object Oriented Programming (OOP)- Part 1- Bookstore*** button in Canvas to launch CodeGrade.
-  * Click on + Create Submission. Connect your repository for this lab.
-  * For additional information on submitting assignments in CodeGrade: [Getting Started in Canvas](https://help.codegrade.com/for-students/getting-started/getting-started-in-canvas)
-
+* [Python Documentation: Classes](https://docs.python.org/3/tutorial/classes.html)
+* Base curriculum lab from [learn-co-curriculum/python-oop1-lab](https://github.com/learn-co-curriculum/python-oop1-lab)
